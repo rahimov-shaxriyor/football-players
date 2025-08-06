@@ -42,12 +42,20 @@ positions.forEach(el => {
             return el == "All" ? data : p.position == el
         })
         updateUI(newData)
+        input.value = ''
 
         for (let b of btnWrapper.children) {
             b.classList.remove("btn-active")
         }
         e.target.classList.add("btn-active")
     })
+})
+
+input.addEventListener('click', () => {
+    for (let b of btnWrapper.children) {
+        b.classList.remove("btn-active")
+    }
+    updateUI(data)
 })
 
 
